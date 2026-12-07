@@ -2,7 +2,7 @@
 
 ## Project Preview
 
-![EDA Summery](assets/Correlation%20Matrix.png)
+![Correlation matrix from the exploratory analysis](assets/Correlation%20Matrix.png)
 
 This project demonstrates a complete end-to-end data science workflow using the Titanic dataset. The objective is to build and evaluate machine learning models that predict whether a passenger survived the Titanic disaster.
 
@@ -53,18 +53,15 @@ which indicates whether a passenger survived the Titanic disaster.
 ---
 
 ## Project Structure
-```markdown
 ```text
 titanic-ml-project
 │
 ├── assets
-│   └── Correlation_Matrix.png
+│   └── Correlation Matrix.png
 │
 ├── data
 │   └── titanic.csv
 │
-├── models
-│   └── titanic_model.pkl
 │
 ├── notebooks
 │   ├── 01_data_understanding.ipynb
@@ -168,27 +165,28 @@ These features help capture demographic and social patterns that influence survi
 | Random Forest | 0.79 |
 | Gradient Boosting | 0.81 |
 
-Gradient Boosting achieved the best performance in this experiment.
+Logistic Regression and Gradient Boosting tie at the reported two-decimal precision. These are historical notebook results.
 
 ---
 
 # How to Run the Project
 
-1. Clone the repository
-https://github.com/amirnasresfahani01/titanic-ml-project.git
+Create and activate a clean Python 3.12 virtual environment, then run these commands from the repository root:
 
-2. Navigate to the project folder
-cd titanic-ml-project
+```bash
+python -m pip install -r requirements.txt
+python -m jupyter notebook
+```
 
-3. Install dependencies
-pip install -r requirements.txt
+Run the notebooks in order:
 
-4. Run the notebooks in order:
-01_data_understanding
-02_eda
-03_feature_engineering
-04_baseline_model
-05_model_comparison
+1. [Data understanding](notebooks/01_data_understanding.ipynb)
+2. [Exploratory analysis](notebooks/02_eda.ipynb)
+3. [Feature engineering](notebooks/03_feature_engineering.ipynb)
+4. [Baseline model](notebooks/04_baseline_model.ipynb)
+5. [Model comparison](notebooks/05_model_comparison.ipynb)
+
+The notebooks provide the main workflow. The `src/` directory contains reusable helpers. The model path in `src/config.py` is an output location. Generate any model artifacts locally when running an appropriate training workflow.
 
 ---
 
