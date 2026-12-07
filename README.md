@@ -222,9 +222,10 @@ This project is part of my learning journey in data science and machine learning
 
 ## Run the classification baseline
 
-From the repository root with its Python dependencies installed:
+From the repository root in an activated Python 3.12 virtual environment:
 
 ```bash
+python -m pip install -r requirements-baseline.txt
 python -m src.baseline
 ```
 
@@ -233,3 +234,5 @@ majority-class baseline. The preprocessing pipeline fits on the training
 split. The command prints held-out accuracy, F1, and confusion matrices
 with class order `[0, 1]`. It neither reads nor writes a saved model.
 These metrics are separate from the historical notebook results.
+
+In the verified Windows run, logistic regression reached 0.8045 accuracy and 0.7244 F1 on 179 held-out rows. The majority baseline reached 0.6145 accuracy. These figures describe one seeded split.
