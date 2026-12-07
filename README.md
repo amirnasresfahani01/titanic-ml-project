@@ -2,7 +2,7 @@
 
 ## Project Preview
 
-![EDA Summery](assets/Correlation%20Matrix.png)
+![Correlation matrix for the Titanic dataset](assets/Correlation%20Matrix.png)
 
 This project demonstrates a complete end-to-end data science workflow using the Titanic dataset. The objective is to build and evaluate machine learning models that predict whether a passenger survived the Titanic disaster.
 
@@ -22,7 +22,7 @@ The project follows a structured machine learning pipeline including data unders
 ---
 
 
-# Project Workflow
+## Project Workflow
 
 The workflow of this project follows a standard data science process:
 
@@ -35,7 +35,7 @@ The workflow of this project follows a standard data science process:
 
 ---
 
-# Dataset
+## Dataset
 
 The dataset used in this project is the Titanic dataset, which contains information about passengers such as:
 
@@ -53,7 +53,6 @@ which indicates whether a passenger survived the Titanic disaster.
 ---
 
 ## Project Structure
-```markdown
 ```text
 titanic-ml-project
 │
@@ -86,7 +85,7 @@ titanic-ml-project
 └── requirements.txt
 ```
 
-# Notebooks Overview
+## Notebooks Overview
 
 ### 01_data_understanding
 This notebook performs the initial exploration of the dataset including dataset structure, missing values, and summary statistics.
@@ -124,7 +123,7 @@ Models are evaluated using accuracy and additional classification metrics.
 
 ---
 
-# Machine Learning Models
+## Machine Learning Models
 
 The following models were tested in this project:
 
