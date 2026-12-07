@@ -57,7 +57,7 @@ which indicates whether a passenger survived the Titanic disaster.
 titanic-ml-project
 │
 ├── assets
-│   └── Correlation_Matrix.png
+│   └── Correlation Matrix.png
 │
 ├── data
 │   └── titanic.csv
@@ -167,7 +167,7 @@ These features help capture demographic and social patterns that influence survi
 | Random Forest | 0.79 |
 | Gradient Boosting | 0.81 |
 
-Gradient Boosting achieved the best performance in this experiment.
+Logistic Regression and Gradient Boosting tied at the reported two-decimal accuracy. These historical notebook results are separate from the reproducible baseline below.
 
 ---
 
