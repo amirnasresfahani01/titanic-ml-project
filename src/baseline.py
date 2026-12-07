@@ -7,7 +7,7 @@ from sklearn.dummy import DummyClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -18,6 +18,12 @@ CATEGORICAL = ["pclass", "sex", "embarked"]
 
 
 def evaluate(data):
+    required = NUMERIC + CATEGORICAL + ["survived"]
+    missing = sorted(set(required) - set(data.columns))
+    if missing:
+        raise ValueError(f"Missing required columns: {', '.join(missing)}")
+    if data["survived"].isna().any() or set(data["survived"].unique()) != {0, 1}:
+        raise ValueError("survived must contain both binary classes and no missing values")
     features = data[NUMERIC + CATEGORICAL]
     target = data["survived"]
     x_train, x_test, y_train, y_test = train_test_split(
@@ -35,9 +41,13 @@ def evaluate(data):
         "majority": DummyClassifier(strategy="most_frequent"),
         "logistic_regression": make_pipeline(preprocessing, LogisticRegression(max_iter=1000)),
     }.items():
+        cv = cross_validate(model, x_train, y_train, cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=42),
+                            scoring={"accuracy": "accuracy", "f1": "f1"}, error_score="raise")
         model.fit(x_train, y_train)
         prediction = model.predict(x_test)
         report[name] = {
+            "cv_accuracy_mean": round(cv["test_accuracy"].mean(), 4),
+            "cv_f1_mean": round(cv["test_f1"].mean(), 4),
             "accuracy": round(accuracy_score(y_test, prediction), 4),
             "f1": round(f1_score(y_test, prediction, zero_division=0), 4),
             "confusion_matrix": confusion_matrix(y_test, prediction, labels=[0, 1]).tolist(),
