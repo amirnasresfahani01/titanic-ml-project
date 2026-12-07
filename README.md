@@ -264,3 +264,9 @@ Source revision: [`7ad23ee`](https://github.com/amirnasresfahani01/titanic-ml-pr
 | Test F1 | 0.0000 | 0.7244 |
 
 These results describe a single historical dataset and fixed split, not prospective predictions. The F1 score uses the positive class. Results are recorded from the cited Ubuntu execution and may vary slightly across environments. See the run for evidence rather than treating this table as a live status indicator.
+
+### Visual evaluation
+
+![Verified baseline evaluation](assets/verified-baseline-evaluation.svg)
+
+[Read the visual evaluation report](docs/verified-baseline-evaluation.md).
