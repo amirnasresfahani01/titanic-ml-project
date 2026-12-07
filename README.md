@@ -238,3 +238,16 @@ with class order `[0, 1]`. It neither reads nor writes a saved model.
 These metrics are separate from the historical notebook results.
 
 In the verified Windows run, logistic regression reached 0.8045 accuracy and 0.7244 F1 on 179 held-out rows. The majority baseline reached 0.6145 accuracy. These figures describe one seeded split.
+
+### Evaluation protocol
+
+The fixed stratified 80/20 split uses random seed 42. The training portion is evaluated with shuffled five-fold StratifiedKFold cross-validation (seed 42). Each logistic regression fold fits its own preprocessing pipeline. The held-out test portion is excluded from cross-validation.
+
+| JSON field | Meaning |
+| --- | --- |
+| `cv_accuracy_mean` | Mean validation accuracy across five training folds |
+| `cv_f1_mean` | Mean positive-class F1 across the five folds |
+| `accuracy`, `f1` | Independent held-out classification metrics |
+| `confusion_matrix` | Held-out counts, with class order 0, 1 |
+
+Missing required columns, missing target values, and targets without both binary classes are rejected. The previously documented Windows metrics are historical held-out results, not newly measured cross-validation results. See the [CI workflow](.github/workflows/baseline.yml) for automated execution.
