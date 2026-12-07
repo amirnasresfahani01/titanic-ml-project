@@ -1,5 +1,7 @@
 # Titanic Survival Prediction — End-to-End Data Science Project
 
+[![Automated checks](https://github.com/amirnasresfahani01/titanic-ml-project/actions/workflows/baseline.yml/badge.svg?branch=main)](https://github.com/amirnasresfahani01/titanic-ml-project/actions/workflows/baseline.yml)
+
 ## Project Preview
 
 ![Correlation matrix for the Titanic dataset](assets/Correlation%20Matrix.png)
