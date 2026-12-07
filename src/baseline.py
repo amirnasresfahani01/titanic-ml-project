@@ -1,0 +1,55 @@
+"""Evaluate a Titanic classification baseline on a stratified holdout."""
+import argparse
+import json
+
+from sklearn.compose import ColumnTransformer
+from sklearn.dummy import DummyClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from src.load_data import load_data
+
+NUMERIC = ["age", "fare", "sibsp", "parch"]
+CATEGORICAL = ["pclass", "sex", "embarked"]
+
+
+def evaluate(data):
+    features = data[NUMERIC + CATEGORICAL]
+    target = data["survived"]
+    x_train, x_test, y_train, y_test = train_test_split(
+        features, target, test_size=0.2, random_state=42, stratify=target
+    )
+    preprocessing = ColumnTransformer([
+        ("numeric", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), NUMERIC),
+        ("categorical", make_pipeline(
+            SimpleImputer(strategy="most_frequent"),
+            OneHotEncoder(handle_unknown="ignore"),
+        ), CATEGORICAL),
+    ])
+    report = {"train_rows": len(x_train), "test_rows": len(x_test)}
+    for name, model in {
+        "majority": DummyClassifier(strategy="most_frequent"),
+        "logistic_regression": make_pipeline(preprocessing, LogisticRegression(max_iter=1000)),
+    }.items():
+        model.fit(x_train, y_train)
+        prediction = model.predict(x_test)
+        report[name] = {
+            "accuracy": round(accuracy_score(y_test, prediction), 4),
+            "f1": round(f1_score(y_test, prediction, zero_division=0), 4),
+            "confusion_matrix": confusion_matrix(y_test, prediction, labels=[0, 1]).tolist(),
+        }
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()
+    print(json.dumps(evaluate(load_data()), indent=2))
+
+
+if __name__ == "__main__":
+    main()

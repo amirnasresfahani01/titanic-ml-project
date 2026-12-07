@@ -219,3 +219,17 @@ Possible improvements for this project include:
 Amir Nasr Esfahani
 
 This project is part of my learning journey in data science and machine learning.
+
+## Run the classification baseline
+
+From the repository root with its Python dependencies installed:
+
+```bash
+python -m src.baseline
+```
+
+A seeded, stratified 80/20 split is shared by logistic regression and a
+majority-class baseline. The preprocessing pipeline fits on the training
+split. The command prints held-out accuracy, F1, and confusion matrices
+with class order `[0, 1]`. It neither reads nor writes a saved model.
+These metrics are separate from the historical notebook results.
