@@ -239,6 +239,16 @@ These metrics are separate from the historical notebook results.
 
 In the verified Windows run, logistic regression reached 0.8045 accuracy and 0.7244 F1 on 179 held-out rows. The majority baseline reached 0.6145 accuracy. These figures describe one seeded split.
 
+### Run the automated tests
+
+After installing `requirements-baseline.txt` in the Python 3.12 environment above, run from the repository root:
+
+```bash
+python -B -m unittest discover -s tests -v
+```
+
+This is the same unit-test command used by the [baseline CI workflow](.github/workflows/baseline.yml) on Ubuntu and Windows. It discovers tests under `tests/`, including the checks in [`tests/test_baseline.py`](tests/test_baseline.py). The baseline evaluation command is separate from the test suite.
+
 ### Evaluation protocol
 
 The fixed stratified 80/20 split uses random seed 42. The training portion is evaluated with shuffled five-fold StratifiedKFold cross-validation (seed 42). Each logistic regression fold fits its own preprocessing pipeline. The held-out test portion is excluded from cross-validation.
