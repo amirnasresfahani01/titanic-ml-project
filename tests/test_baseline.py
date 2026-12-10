@@ -1,5 +1,8 @@
 import unittest
 
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
 from src.baseline import evaluate
 from src.load_data import load_data
 
@@ -31,3 +34,39 @@ class BaselineTests(unittest.TestCase):
             for metric in ("cv_accuracy_mean", "cv_f1_mean"):
                 self.assertGreaterEqual(report[name][metric], 0)
                 self.assertLessEqual(report[name][metric], 1)
+
+    def test_missing_predictor_is_rejected(self):
+        data = load_data()
+        with self.assertRaisesRegex(ValueError, "Missing required columns: fare"):
+            evaluate(data.drop(columns=["fare"]))
+
+    def test_nonbinary_or_single_class_target_is_rejected(self):
+        original = load_data()
+        for value in (2, 0):
+            with self.subTest(value=value):
+                data = original.copy()
+                if value == 0:
+                    data["survived"] = 0
+                else:
+                    data.loc[data.index[0], "survived"] = value
+                with self.assertRaisesRegex(ValueError, "both binary classes"):
+                    evaluate(data)
+
+    def test_missing_predictors_and_unseen_holdout_category(self):
+        data = load_data()
+        train, holdout = train_test_split(
+            data.index, test_size=0.2, random_state=42, stratify=data["survived"]
+        )
+        data.loc[train[0], "age"] = float("nan")
+        data.loc[train[1], "embarked"] = float("nan")
+        data.loc[holdout[0], "embarked"] = "synthetic-unseen-port"
+        before = data.copy(deep=True)
+        report = evaluate(data)
+        self.assertEqual(report["test_rows"], 179)
+        matrix = report["logistic_regression"]["confusion_matrix"]
+        self.assertEqual(sum(map(sum, matrix)), 179)
+        pd.testing.assert_frame_equal(data, before)
+
+    def test_repeated_evaluation_is_deterministic(self):
+        data = load_data()
+        self.assertEqual(evaluate(data), evaluate(data))
