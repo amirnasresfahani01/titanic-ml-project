@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this project by repository URL and the exact commit used. Cite the source dataset separately."
+title: "Titanic Survival Prediction"
+authors:
+  - family-names: "Nasr Esfahani"
+    given-names: "Amir"
+type: software
+repository-code: "https://github.com/amirnasresfahani01/titanic-ml-project"
+url: "https://github.com/amirnasresfahani01/titanic-ml-project"
