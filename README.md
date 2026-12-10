@@ -2,6 +2,10 @@
 
 [![Automated checks](https://github.com/amirnasresfahani01/titanic-ml-project/actions/workflows/baseline.yml/badge.svg?branch=main)](https://github.com/amirnasresfahani01/titanic-ml-project/actions/workflows/baseline.yml)
 
+## Start here
+
+To reproduce the classification baseline, follow [the baseline command](#run-the-classification-baseline) and [automated tests](#run-the-automated-tests). The [verified Ubuntu evaluation](#verified-ubuntu-evaluation) compares logistic regression with a majority-class baseline on a fixed stratified split. The notebook model comparisons below are historical results from a separate workflow.
+
 ## Project Preview
 
 ![Correlation matrix for the Titanic dataset](assets/Correlation%20Matrix.png)
@@ -162,6 +166,8 @@ Several features were engineered to improve model performance:
 These features help capture demographic and social patterns that influence survival probability.
 
 ## Results
+
+Historical notebook comparison (rounded accuracy):
 
 | Model | Accuracy |
 |------|---------|
