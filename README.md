@@ -1,6 +1,6 @@
 # Titanic Survival Prediction
 
-[Download the PDF](docs/project-report.pdf) · [Interactive report](docs/dashboard.html) (download and open locally)
+[Portfolio](https://amirnasresfahani01.github.io/amirnasresfahani01/) · [Interactive report](https://amirnasresfahani01.github.io/amirnasresfahani01/report-5.html) · [Download PDF](docs/project-report.pdf)
 
 Compare logistic regression with a majority-class prediction using seven passenger features from the Titanic dataset.
 
