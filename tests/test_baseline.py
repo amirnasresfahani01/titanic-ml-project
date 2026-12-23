@@ -8,6 +8,13 @@ from src.load_data import load_data
 
 
 class BaselineTests(unittest.TestCase):
+    def test_holdout_diagnostics(self):
+        report = evaluate(load_data())
+        metrics = report["logistic_regression"]
+        self.assertEqual(report["majority"]["roc_auc"], 0.5)
+        self.assertGreater(metrics["roc_auc"], 0.5)
+        self.assertLess(metrics["brier"], report["majority"]["brier"])
+
     def test_rare_class_cannot_support_stratified_folds(self):
         data = load_data().head(20).assign(survived=[1] * 5 + [0] * 15)
         with self.assertRaisesRegex(ValueError, "6 rows"):
