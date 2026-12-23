@@ -8,6 +8,11 @@ from src.load_data import load_data
 
 
 class BaselineTests(unittest.TestCase):
+    def test_rare_class_cannot_support_stratified_folds(self):
+        data = load_data().head(20).assign(survived=[1] * 5 + [0] * 15)
+        with self.assertRaisesRegex(ValueError, "6 rows"):
+            evaluate(data)
+
     def test_stratified_holdout_and_model_output(self):
         report = evaluate(load_data())
         self.assertEqual((report["train_rows"], report["test_rows"]), (712, 179))

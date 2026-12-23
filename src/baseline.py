@@ -24,11 +24,15 @@ def evaluate(data):
         raise ValueError(f"Missing required columns: {', '.join(missing)}")
     if data["survived"].isna().any() or set(data["survived"].unique()) != {0, 1}:
         raise ValueError("survived must contain both binary classes and no missing values")
+    if data["survived"].value_counts().min() < 6:
+        raise ValueError("Each class needs at least 6 rows for holdout and five folds")
     features = data[NUMERIC + CATEGORICAL]
     target = data["survived"]
     x_train, x_test, y_train, y_test = train_test_split(
         features, target, test_size=0.2, random_state=42, stratify=target
     )
+    if y_train.value_counts().min() < 5:
+        raise ValueError("Each class needs at least 5 training rows after holdout")
     preprocessing = ColumnTransformer([
         ("numeric", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), NUMERIC),
         ("categorical", make_pipeline(
