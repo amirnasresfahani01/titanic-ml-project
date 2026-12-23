@@ -4,6 +4,8 @@
 
 ## Start here
 
+Supply at least six examples of each outcome. The stratified split must leave at least five training examples per class so each validation fold can include both outcomes.
+
 To reproduce the classification baseline, follow [the baseline command](#run-the-classification-baseline) and [automated tests](#run-the-automated-tests). The [verified Ubuntu evaluation](#verified-ubuntu-evaluation) compares logistic regression with a majority-class baseline on a fixed stratified split. The notebook model comparisons below are historical results from a separate workflow.
 
 ## Project Preview
