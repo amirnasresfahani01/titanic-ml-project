@@ -56,6 +56,10 @@ def evaluate(data):
             "f1": round(f1_score(y_test, prediction, zero_division=0), 4),
             "confusion_matrix": confusion_matrix(y_test, prediction, labels=[0, 1]).tolist(),
         }
+        from sklearn.metrics import roc_auc_score, brier_score_loss
+        probability = model.predict_proba(x_test)[:, 1]
+        report[name]["roc_auc"] = round(float(roc_auc_score(y_test, probability)), 4)
+        report[name]["brier"] = round(float(brier_score_loss(y_test, probability)), 4)
     return report
 
 
