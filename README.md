@@ -1,5 +1,7 @@
 # Titanic Survival Prediction
 
+[Download the PDF](docs/project-report.pdf) · [Interactive report](docs/dashboard.html) (download and open locally)
+
 Compare logistic regression with a majority-class prediction using seven passenger features from the Titanic dataset.
 
 [![Automated checks](https://github.com/amirnasresfahani01/titanic-ml-project/actions/workflows/baseline.yml/badge.svg?branch=main)](https://github.com/amirnasresfahani01/titanic-ml-project/actions/workflows/baseline.yml)
@@ -9,6 +11,17 @@ Compare logistic regression with a majority-class prediction using seven passeng
 [![179 held-out passengers   •   Stratified split with seed 42. Majority baseline 61.45%, Logistic regression 80.45%](assets/results-summary.svg)](docs/verified-baseline-evaluation.md)
 
 Always predicting the majority class gave a positive-class F1 of zero. Logistic regression reached 0.7244, showing why accuracy alone is incomplete on this split.
+
+## Probability diagnostics
+
+| Model | ROC AUC | Brier score | False positives | False negatives |
+| --- | ---: | ---: | ---: | ---: |
+| Majority | 0.5000 | 0.3855 | 0 | 69 |
+| Logistic regression | 0.8427 | 0.1447 | 12 | 23 |
+
+Recorded on Windows with Python 3.12 on the same 179 held-out passengers. Logistic regression recovered 46 of 69 positive cases at the default decision threshold.
+
+The baseline also reports ROC AUC for ranking and Brier score for probability error. Higher AUC and lower Brier are better. Compare both against the majority predictor on the same held-out passengers. The threshold-dependent confusion matrix remains available.
 
 ## Run the classification baseline
 
