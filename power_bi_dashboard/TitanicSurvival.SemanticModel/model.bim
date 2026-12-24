@@ -1,0 +1,108 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Passengers",
+        "columns": [
+          {
+            "name": "Class",
+            "dataType": "string",
+            "sourceColumn": "Class",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sex",
+            "dataType": "string",
+            "sourceColumn": "Sex",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age Group",
+            "dataType": "string",
+            "sourceColumn": "Age Group",
+            "summarizeBy": "none",
+            "sortByColumn": "Age Group Order"
+          },
+          {
+            "name": "Age Group Order",
+            "dataType": "int64",
+            "sourceColumn": "Age Group Order",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Port",
+            "dataType": "string",
+            "sourceColumn": "Port",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Fare",
+            "dataType": "double",
+            "sourceColumn": "Fare",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Survived",
+            "dataType": "int64",
+            "sourceColumn": "Survived",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Passengers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#\"Class\" = _t, #\"Sex\" = _t, #\"Age Group\" = _t, #\"Age Group Order\" = _t, #\"Port\" = _t, #\"Fare\" = _t, #\"Survived\" = _t]),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Class\", type text}, {\"Sex\", type text}, {\"Age Group\", type text}, {\"Age Group Order\", Int64.Type}, {\"Port\", type text}, {\"Fare\", type number}, {\"Survived\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Passengers",
+            "expression": "COUNTROWS(Passengers)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Survivors",
+            "expression": "SUM(Passengers[Survived])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Survival Rate",
+            "expression": "DIVIDE([Survivors], [Total Passengers])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Median Fare",
+            "expression": "MEDIAN(Passengers[Fare])",
+            "formatString": "£#,0.00"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
