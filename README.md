@@ -54,6 +54,11 @@ This is the same unit-test command used by the [baseline CI workflow](.github/wo
 
 ### Evaluation protocol
 
+Both models share one fixed 80/20 split (seed 42). Five-fold cross-validation uses only the training part.
+
+<details>
+<summary>Evaluation protocol and verified Ubuntu run</summary>
+
 The fixed stratified 80/20 split uses random seed 42. The training portion is evaluated with shuffled five-fold StratifiedKFold cross-validation (seed 42). Each logistic regression fold fits its own preprocessing pipeline. The held-out test portion is excluded from cross-validation.
 
 | JSON field | Meaning |
@@ -65,7 +70,7 @@ The fixed stratified 80/20 split uses random seed 42. The training portion is ev
 
 Missing required columns, missing target values, and targets without both binary classes are rejected. The previously documented Windows metrics are historical held-out results, not newly measured cross-validation results. See the [CI workflow](.github/workflows/baseline.yml) for automated execution.
 
-### Verified Ubuntu evaluation
+**Verified Ubuntu evaluation**
 
 Source revision: [`7ad23ee`](https://github.com/amirnasresfahani01/titanic-ml-project/commit/7ad23ee4bc47c755b1badef3522e8b6f942b3047). The [Ubuntu CI job](https://github.com/amirnasresfahani01/titanic-ml-project/actions/runs/47938985561/job/147047144297) completed successfully on 2026-12-07; all four unit tests passed. 712 training rows; 179 held-out rows.
 
@@ -77,6 +82,8 @@ Source revision: [`7ad23ee`](https://github.com/amirnasresfahani01/titanic-ml-pr
 | Test F1 | 0.0000 | 0.7244 |
 
 These results describe a single historical dataset and fixed split, not prospective predictions. The F1 score uses the positive class. Results are recorded from the cited Ubuntu execution and may vary slightly across environments. See the run for evidence rather than treating this table as a live status indicator.
+
+</details>
 
 ### Visual evaluation
 
