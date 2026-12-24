@@ -5,5 +5,6 @@ authors:
   - family-names: "Nasr Esfahani"
     given-names: "Amir"
 type: software
+license: MIT
 repository-code: "https://github.com/amirnasresfahani01/titanic-ml-project"
 url: "https://github.com/amirnasresfahani01/titanic-ml-project"

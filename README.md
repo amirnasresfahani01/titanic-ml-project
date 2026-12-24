@@ -102,3 +102,5 @@ These results describe a single historical dataset and fixed split, not prospect
 Five earlier [notebooks](notebooks/README.md) cover exploration, feature engineering and a comparison with random forest and gradient boosting. Their results are summarized in the [notebook archive](docs/notebook-archive.md).
 
 **Author:** [Amir Nasr Esfahani](https://github.com/amirnasresfahani01) · [Citation](CITATION.cff)
+
+The code is under the [MIT licence](LICENSE). The licence does not cover the passenger dataset in `data/`.
